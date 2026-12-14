@@ -35,11 +35,11 @@ Created attribute-driven security groups (`SG-Dept-IT` and `SG-Dept-Finance`) us
 
 Simulated a **Mover** event by updating test user Alex Rivera's `Department` attribute from `IT` to `Finance` and confirmed automatic group reassignment without manual intervention.
 
-![Dynamic Security Group Rule - IT](screenshots/01-dynamic-group-rule.png)
+![Dynamic Security Group Rule - IT](Screenshots/01-dynamic-group-rule.png)
 
-![Dynamic Security Group Rule - Finance](screenshots/12-dynamic-group-rule-finance.png)
+![Dynamic Security Group Rule - Finance](Screenshots/12-dynamic-group-rule-finance.png)
 
-![Mover Event Dynamic Group Reassignment](screenshots/07-mover-dynamic-group.png)
+![Mover Event Dynamic Group Reassignment](Screenshots/07-mover-dynamic-group.png)
 
 ---
 
@@ -50,9 +50,9 @@ Disabled Security Defaults and deployed `CA01 - Require MFA for All Users` targe
 * Validated policy impact in **Report-only** mode first.
 * Switched policy to **On** and verified MFA enforcement in Entra ID Sign-in Logs.
 
-![Conditional Access MFA Policy](screenshots/02-ca-policy.png)
+![Conditional Access MFA Policy](Screenshots/02-ca-policy.png)
 
-![Entra ID Sign-in Log Conditional Access Success](screenshots/03-signin-log.png)
+![Entra ID Sign-in Log Conditional Access Success](Screenshots/03-signin-log.png)
 
 ---
 
@@ -63,9 +63,9 @@ Configured the **User Administrator** role in PIM with a **1-hour maximum activa
 * Assigned Taylor Brooks as **Eligible** (eliminating standing active access).
 * Activated the role with a ticket justification (`Lab test: Resetting password for ticket INC-1042`) and verified the event in **PIM Resource Audit** logs.
 
-![PIM Active Assignment 1-Hour Timer](screenshots/04-pim-activation.png)
+![PIM Active Assignment 1-Hour Timer](Screenshots/04-pim-activation.png)
 
-![PIM Resource Audit Log](screenshots/05-pim-audit.png)
+![PIM Resource Audit Log](Screenshots/05-pim-audit.png)
 
 ---
 
@@ -75,11 +75,11 @@ Created an Assigned security group (`SG-App-Payroll`) and ran `Q4 Payroll App Ac
 
 * Approved Jordan Lee (Finance) and overrode the system's approval recommendation to deny Alex Rivera (`User no longer requires Payroll app access`), confirming automated revocation and access denial.
 
-![Access Review Override Reason](screenshots/09-access-review-override-reason.png)
+![Access Review Override Reason](Screenshots/09-access-review-override-reason.png)
 
-![Access Review Results](screenshots/06-access-review.png)
+![Access Review Results](Screenshots/06-access-review.png)
 
-![Access Denial Verification](screenshots/10-access-denial.png)
+![Access Denial Verification](Screenshots/10-access-denial.png)
 
 ---
 
@@ -106,13 +106,13 @@ Created an Assigned security group (`SG-App-Payroll`) and ran `Q4 Payroll App Ac
 * **Issue:** Assigning a user to a privileged role twice (for example, creating a duplicate assignment or leaving an **Active** assignment alongside an **Eligible** one) creates confusion and risks leaving standing admin access enabled.
 * **Improvement:** Audited the **User Administrator** assignment list to remove the duplicate entry so only a single **Eligible** assignment remained for Taylor Brooks, and verified how PIM temporarily creates an **Active** assignment only during the 1-hour elevation window before automatically removing it upon expiration.
 
-![Duplicate PIM Assignment Troubleshooting](screenshots/08-pim-duplicate-mistake.png)
+![Duplicate PIM Assignment Troubleshooting](Screenshots/08-pim-duplicate-mistake.png)
 
-![Duplicate PIM Assignment Resolved](screenshots/11-pim-duplicate-resolved.png)
+![Duplicate PIM Assignment Resolved](Screenshots/11-pim-duplicate-resolved.png)
 
 ### 3. Documenting Recommendation Overrides in Access Reviews
 
-* **Issue:** Because Taylor Brooks had recently signed in during testing, Entra ID's decision helper recommended **Approve**, requiring a manual override and written justification to deny access.
+* **Issue:** Because Alex Rivera had recently signed in during testing, Entra ID's decision helper recommended **Approve**, requiring a manual override and written justification to deny access.
 * **Improvement:** Overrode the recommendation with a clear business reason (`User no longer requires Payroll app access`), reinforcing that recent sign-in activity alone does not equal current business need after a department move.
 
 ### 4. Usage Location Requirement
